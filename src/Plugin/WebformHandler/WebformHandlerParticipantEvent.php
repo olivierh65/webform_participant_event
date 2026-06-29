@@ -539,6 +539,9 @@ class WebformHandlerParticipantEvent extends WebformHandlerBase {
     if (empty($event_id)) {
       return '';
     }
+    // Perform bootstrap.
+    \Drupal::service('civicrm')->initialize();
+
     $event = Event::get(FALSE)
       ->addSelect('title')
       ->addWhere('id', '=', $event_id)
